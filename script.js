@@ -1,0 +1,2 @@
+const select=document.querySelector('#lang');
+if(select){const saved=localStorage.getItem('buddy-lang')||'it';select.value=saved;select.addEventListener('change',()=>{localStorage.setItem('buddy-lang',select.value);document.documentElement.lang=select.value;document.querySelectorAll('[data-it]').forEach(el=>{el.textContent=el.dataset[select.value]||el.dataset.it})});select.dispatchEvent(new Event('change'));}
